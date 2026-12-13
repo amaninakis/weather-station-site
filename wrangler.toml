@@ -1,0 +1,30 @@
+# Cloudflare settings for one station. See README.md, "Set up".
+name = "weather-station"            # the Worker's name; your address becomes https://<name>.<subdomain>.workers.dev
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Your own domain (optional). Uncomment after the domain is on Cloudflare.
+# routes = [
+#   { pattern = "weather.example.com", custom_domain = true }
+# ]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"
+# the Worker answers the API, /station.js and the pages (to put the station's name in titles); the rest is served directly
+run_worker_first = ["/api/*", "/weatherstation/*", "/station.js", "/", "/index.html", "/history", "/history.html", "/about", "/about.html"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "weather-station"
+database_id = "PASTE-YOUR-DATABASE-ID-HERE"
+
+# Every 5 minutes: read the station from its cloud service, if source.type is one of those,
+# and refresh the Open-Meteo forecast (it only fetches every 30 minutes). Harmless when neither is used.
+[triggers]
+crons = ["*/5 * * * *"]
+
+[observability]
+enabled = true

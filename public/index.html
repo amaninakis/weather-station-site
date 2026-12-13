@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather</title>
+<meta name="description" content="Live readings, history and forecast from a personal weather station.">
+<meta name="theme-color" content="#344F7C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/fira-sans-greek-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body data-page="now">
+<section class="sky hero">
+  <div class="wrap sh">
+    <header class="top">
+      <a class="brand" href="/"><b data-i18n="brand">Weather</b><span data-i18n="place"></span></a>
+      <nav class="nav">
+        <a href="/" aria-current="page" data-i18n="nav_now">Now</a>
+        <a href="/history" data-i18n="nav_history">History</a>
+        <a href="/about" data-i18n="nav_about">About</a>
+      </nav>
+      <button class="lang" type="button" hidden></button>
+    </header>
+    <div class="now-when" id="when">&nbsp;</div>
+    <div class="now-temp"><span class="v" id="temp">—</span><span class="u" data-unit="temp">°C</span></div>
+    <div class="now-fc" id="forecast"></div>
+    <div class="now-sub" id="nowsub"></div>
+    <div id="stale"></div>
+    <div class="sun-note" id="sunnote"></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="h-fc" id="fcpanel" hidden>
+    <div class="panel-head"><h2 id="h-fc" data-i18n="fc_title">Forecast</h2><span class="note" id="fccredit"></span></div>
+    <div class="hourly" id="hourly"></div>
+    <div class="daily" id="daily"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-today">
+    <div class="panel-head"><h2 id="h-today" data-i18n="today_so_far">Today so far</h2></div>
+    <div class="grid4" id="tiles"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-ext">
+    <div class="panel-head">
+      <h2 id="h-ext" data-i18n="extremes">Highs and lows</h2>
+      <div class="seg" id="periods"></div>
+    </div>
+    <div class="grid4 ext" id="ext"></div>
+  </section>
+
+  <footer class="foot"></footer>
+</main>
+
+<script src="/station.js"></script>
+<script src="/app.js"></script>
+<script src="/now.js"></script>
+</body>
+</html>

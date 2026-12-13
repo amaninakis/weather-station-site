@@ -1,0 +1,17 @@
+{
+  "name": "weather-station-site",
+  "version": "1.0.0",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "description": "A website for a personal weather station: live readings, history, forecast and an animated picture of the station's own view. Runs on Cloudflare Workers and D1.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute weather-station --remote --file=./schema.sql",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

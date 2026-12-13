@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather</title>
+<meta name="description" content="Live readings, history and forecast from a personal weather station.">
+<meta name="theme-color" content="#344F7C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/fira-sans-greek-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<section class="sky band">
+  <div class="wrap sh">
+    <header class="top">
+      <a class="brand" href="/"><b data-i18n="brand">Weather</b><span data-i18n="place"></span></a>
+      <nav class="nav">
+        <a href="/" data-i18n="nav_now">Now</a>
+        <a href="/history" aria-current="page" data-i18n="nav_history">History</a>
+        <a href="/about" data-i18n="nav_about">About</a>
+      </nav>
+      <button class="lang" type="button" hidden></button>
+    </header>
+    <h1 class="page-title" data-i18n="h_title">History</h1>
+  </div>
+</section>
+
+<main class="wrap">
+  <section class="panel">
+    <div class="controls">
+      <div class="seg" id="metrics" role="group" data-i18n-label="h_title"></div>
+      <div class="row">
+        <div class="seg" id="ranges"></div>
+        <form class="seg" id="custom">
+          <label><span class="sr" data-i18n="from">From</span><input type="date" id="from" required></label>
+          <span aria-hidden="true">–</span>
+          <label><span class="sr" data-i18n="to">To</span><input type="date" id="to" required></label>
+          <button type="submit" class="btn" data-i18n="show">Show</button>
+        </form>
+      </div>
+    </div>
+    <div class="chart" id="chart"></div>
+    <div class="note" id="chartnote" style="padding: 0 20px 12px"></div>
+    <div class="grid4" id="stats"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-month">
+    <div class="panel-head"><h2 id="h-month" data-i18n="monthly">By month</h2></div>
+    <div class="table-box"><table class="data" id="months"></table></div>
+  </section>
+
+  <footer class="foot"></footer>
+</main>
+
+<script src="/station.js"></script>
+<script src="/app.js"></script>
+<script src="/history.js"></script>
+</body>
+</html>

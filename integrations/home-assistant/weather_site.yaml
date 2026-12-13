@@ -1,0 +1,105 @@
+# Weather station site: Home Assistant package.
+# Sends a reading every minute and the forecast every 15 minutes. Only outbound requests, so nothing at home is exposed.
+#
+# 1. Save this file as /config/packages/weather_site.yaml
+# 2. In configuration.yaml make sure packages are enabled:
+#      homeassistant:
+#        packages: !include_dir_named packages
+# 3. In /config/secrets.yaml add (use your own address):
+#      weather_site_ingest_url: https://weather-station.<your-subdomain>.workers.dev/api/ingest
+#      weather_site_forecast_url: https://weather-station.<your-subdomain>.workers.dev/api/forecast
+#      weather_site_auth: "Bearer <the token you set with: npx wrangler secret put INGEST_TOKEN>"
+# 4. Replace every sensor.REPLACE_... and weather.REPLACE below with your entity IDs (Settings > Entities).
+#    Leave out lines for sensors you don't have, and add them to "hide" in station.config.js.
+# 5. Restart Home Assistant.
+#
+# Units: the site expects °C, %, hPa, km/h, degrees, mm/h, mm, and klx for illuminance (lux / 1000).
+# If your Home Assistant uses US units, change "metric" to "imperial" below (°F, mph, inHg, in).
+# Optional: "solar" (W/m²) can be sent instead of "lux"; "feels" and "dew" are worked out if left out.
+# "forecast" is a short text forecast such as the Zambretti sensor of Weather Station Core; it can be left out.
+
+rest_command:
+  weather_site_push:
+    url: !secret weather_site_ingest_url
+    method: POST
+    content_type: "application/json"
+    headers:
+      authorization: !secret weather_site_auth
+    timeout: 20
+    payload: >-
+      {{ {
+        "units":     "metric",
+        "temp":      states('sensor.REPLACE_temperature')        | float(none),
+        "feels":     states('sensor.REPLACE_feels_like')         | float(none),
+        "dew":       states('sensor.REPLACE_dew_point')          | float(none),
+        "rh":        states('sensor.REPLACE_humidity')           | float(none),
+        "press":     states('sensor.REPLACE_sea_level_pressure') | float(none),
+        "wind":      states('sensor.REPLACE_wind_speed')         | float(none),
+        "gust":      states('sensor.REPLACE_wind_gust')          | float(none),
+        "wdir":      states('sensor.REPLACE_wind_direction')     | float(none),
+        "rain_rate": states('sensor.REPLACE_rain_rate')          | float(none),
+        "rain_day":  states('sensor.weather_site_rain_today')    | float(none),
+        "uv":        states('sensor.REPLACE_uv_index')           | float(none),
+        "lux":       (states('sensor.REPLACE_illuminance') | float(none) / 1000) if states('sensor.REPLACE_illuminance') | is_number else none,
+        "forecast":  states('sensor.REPLACE_zambretti_forecast'),
+        "condition": states('weather.REPLACE')
+      } | tojson }}
+
+  # Forecast push: the automation below passes the forecast lists in as "body".
+  weather_site_forecast_push:
+    url: !secret weather_site_forecast_url
+    method: POST
+    content_type: "application/json"
+    headers:
+      authorization: !secret weather_site_auth
+    timeout: 20
+    payload: "{{ body | tojson }}"
+
+# Rain since midnight, built from the station's ever-growing rain total.
+# If you already have a "rain today" sensor, delete this block and use it for rain_day above.
+utility_meter:
+  weather_site_rain_today:
+    name: "Weather site rain today"
+    source: sensor.REPLACE_rain_total
+    cycle: daily
+
+automation:
+  - id: weather_site_push
+    alias: "Weather site: push readings"
+    mode: single
+    triggers:
+      - trigger: time_pattern
+        minutes: "/1"
+    actions:
+      - action: rest_command.weather_site_push
+        continue_on_error: true
+
+  # Only needed with forecast: "home-assistant" in station.config.js
+  - id: weather_site_forecast_push
+    alias: "Weather site: push forecast"
+    mode: single
+    triggers:
+      - trigger: time_pattern
+        minutes: "/15"
+      - trigger: homeassistant
+        event: start
+    actions:
+      - action: weather.get_forecasts
+        target:
+          entity_id: weather.REPLACE
+        data:
+          type: hourly
+        response_variable: hourly
+      - action: weather.get_forecasts
+        target:
+          entity_id: weather.REPLACE
+        data:
+          type: daily
+        response_variable: daily
+      - action: rest_command.weather_site_forecast_push
+        data:
+          body:
+            units: "metric"
+            hourly: "{{ hourly['weather.REPLACE'].forecast[:30] }}"
+            daily: "{{ daily['weather.REPLACE'].forecast[:8] }}"
+        continue_on_error: true

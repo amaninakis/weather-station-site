@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather</title>
+<meta name="description" content="Live readings, history and forecast from a personal weather station.">
+<meta name="theme-color" content="#344F7C">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/fira-sans-greek-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<section class="sky band">
+  <div class="wrap sh">
+    <header class="top">
+      <a class="brand" href="/"><b data-i18n="brand">Weather</b><span data-i18n="place"></span></a>
+      <nav class="nav">
+        <a href="/" data-i18n="nav_now">Now</a>
+        <a href="/history" data-i18n="nav_history">History</a>
+        <a href="/about" aria-current="page" data-i18n="nav_about">About</a>
+      </nav>
+      <button class="lang" type="button" hidden></button>
+    </header>
+    <h1 class="page-title" data-i18n="a_title">About</h1>
+  </div>
+</section>
+
+<main class="wrap">
+  <!-- station description and licence, filled in from the station settings -->
+  <section class="panel"><div class="prose" id="about"></div></section>
+
+  <section class="panel" aria-labelledby="h-dl">
+    <div class="prose" style="padding-bottom: 8px">
+      <h2 id="h-dl" data-i18n="dl_title">Download data</h2>
+      <p data-i18n="dl_text"></p>
+    </div>
+    <form class="form" id="dl">
+      <label><span data-i18n="dl_res">Resolution</span>
+        <select id="res"><option value="daily" data-i18n="dl_daily">Daily</option><option value="hourly" data-i18n="dl_hourly">Hourly</option><option value="raw" data-i18n="dl_raw">Every minute</option></select>
+      </label>
+      <label><span data-i18n="from">From</span><input type="date" id="from"></label>
+      <label><span data-i18n="to">To</span><input type="date" id="to"></label>
+      <label><span data-i18n="dl_format">Format</span>
+        <select id="fmt"><option value="csv">CSV</option><option value="json">JSON</option></select>
+      </label>
+      <a class="btn primary" id="go" href="/api/export" data-i18n="dl_download">Download</a>
+    </form>
+  </section>
+
+  <footer class="foot"></footer>
+</main>
+
+<script src="/station.js"></script>
+<script src="/app.js"></script>
+<script src="/about.js"></script>
+</body>
+</html>
