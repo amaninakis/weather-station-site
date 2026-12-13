@@ -73,7 +73,7 @@ The same HTTP notes as for Ecowitt apply when the device can't use HTTPS. WeeWX 
 
 ## Weather Underground (read)
 
-    source: { type: "wunderground", station: "IATHEN123" }
+    source: { type: "wunderground", station: "IEXAMPLE1" }
 
 1. On wunderground.com, open **My Profile > API Keys** and create a key. It is free for station owners.
 2. Store the key as a secret:

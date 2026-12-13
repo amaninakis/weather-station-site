@@ -1,5 +1,5 @@
 // Weather Underground: your station's latest observation, via the PWS API.
-// Settings: source: { type: "wunderground", station: "IATHEN123" }
+// Settings: source: { type: "wunderground", station: "IEXAMPLE1" }
 // Secret:   npx wrangler secret put WU_API_KEY   (wunderground.com > My Profile > API Keys)
 import { num } from "../derive.js";
 

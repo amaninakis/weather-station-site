@@ -139,13 +139,15 @@ Make a second Wrangler file, for example `wrangler.friend.toml`, with its own `n
 
 ```toml
 [vars.STATION]
-lat = 38.06
-lon = 23.76
+lat = 51.48
+lon = -0.01
+timezone = "Europe/London"
+languages = ["en"]
 scene = "default"
-source = { type = "wunderground", station = "IATHEN123" }
+source = { type = "wunderground", station = "IEXAMPLE1" }
 forecast = "open-meteo"
-name = { el = "Καιρός", en = "Weather" }
-place = { el = "Μεταμόρφωση", en = "Metamorfosi" }
+name = { en = "Weather" }
+place = { en = "Example Town" }
 ```
 
 Then deploy and set its secrets with `-c wrangler.friend.toml`.

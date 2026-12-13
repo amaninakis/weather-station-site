@@ -63,7 +63,7 @@ export default {
   //   "ecowitt-cloud"  the site reads your station from ecowitt.net
   //   "ambient"        the site reads your station from ambientweather.net
   //   "weatherlink"    the site reads your Davis station from weatherlink.com
-  // Settings that are not secret go here too, for example { type: "wunderground", station: "IATHEN123" }.
+  // Settings that are not secret go here too, for example { type: "wunderground", station: "IEXAMPLE1" }.
   // Ecowitt consoles with both rain gauges: rain: "piezo" or "traditional" picks one (default: traditional if present).
   source: { type: "push" },
 
