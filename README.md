@@ -120,6 +120,10 @@ To get a scene of your own view, open [docs/SCENE-PROMPT.md](docs/SCENE-PROMPT.m
 
 Save it as `public/scenes/<name>.js`, set `scene: "<name>"` in `station.config.js`, and deploy. You can check it in every light and weather at `/lab`. The format is explained in [docs/SCENES.md](docs/SCENES.md) if you'd rather draw it yourself.
 
+## Keeping your settings out of git
+
+If you cloned this repository and want to pull updates later, keep your real Cloudflare settings in a copy of `wrangler.toml` named `wrangler.local.toml`. Git ignores that file. Deploy with `npm run deploy:local`, and add `-c wrangler.local.toml` to other Wrangler commands, for example `npx wrangler secret put INGEST_TOKEN -c wrangler.local.toml`. Updating is then `git pull` followed by `npm run deploy:local`.
+
 ## Everyday use
 
 - After changing anything: `npm run deploy`.

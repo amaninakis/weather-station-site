@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
+    "deploy:local": "wrangler deploy -c wrangler.local.toml",
     "db:init": "wrangler d1 execute weather-station --remote --file=./schema.sql",
     "test": "node scripts/test.mjs"
   },
