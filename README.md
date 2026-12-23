@@ -199,4 +199,4 @@ scripts/test.mjs         checks for the data sources
 
 The code is licensed under the [GNU General Public License v3.0 or later](LICENSE). You can use, study, change and share it. If you distribute a changed version, it must stay under the GPL with its source available.
 
-Fira Sans is licensed under the SIL Open Font License ([public/fonts/OFL.txt](public/fonts/OFL.txt)). Forecasts from Open-Meteo are [CC BY 4.0](https://open-meteo.com/en/license). Each station's data carries the licence set in its own `station.config.js`. The Perama data are CC BY-NC 4.0.
+The project includes the Fira Sans font (SIL Open Font License) and moon calculations adapted from SunCalc (BSD 2-Clause). Sun calculations follow NOAA's public-domain equations. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for details. Forecasts from Open-Meteo are [CC BY 4.0](https://open-meteo.com/en/license). Each station's data carries the licence set in its own `station.config.js`. The Perama data are CC BY-NC 4.0.

@@ -94,7 +94,7 @@
     const u = Date.UTC(y, m - 1, d);
     return u - offMin(u) * 6e4;
   }
-  // NOAA solar position: elevation and azimuth (degrees from north, clockwise)
+  // Solar position from NOAA's published equations (public domain): elevation and azimuth (degrees from north, clockwise)
   function sunPos(ms) {
     const dt = new Date(ms), y0 = Date.UTC(dt.getUTCFullYear(), 0, 1);
     const doy = Math.floor((ms - y0) / 864e5) + 1, hr = (((ms % 864e5) + 864e5) % 864e5) / 36e5;
@@ -120,7 +120,24 @@
     }
     return { rise, set, noon };
   }
-  // moon position and phase (after SunCalc / Meeus, accurate to a few minutes)
+  // Moon position, phase and illumination, adapted from SunCalc (https://github.com/mourner/suncalc),
+  // which uses formulas from Jean Meeus, "Astronomical Algorithms". Accurate to a few minutes.
+  // SunCalc licence:
+  //   Copyright (c) 2014, Vladimir Agafonkin. All rights reserved.
+  //   Redistribution and use in source and binary forms, with or without modification, are permitted provided
+  //   that the following conditions are met:
+  //   1. Redistributions of source code must retain the above copyright notice, this list of conditions and
+  //      the following disclaimer.
+  //   2. Redistributions in binary form must reproduce the above copyright notice, this list of conditions and
+  //      the following disclaimer in the documentation and/or other materials provided with the distribution.
+  //   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED
+  //   WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+  //   PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+  //   DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
+  //   PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+  //   HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+  //   NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+  //   POSSIBILITY OF SUCH DAMAGE.
   const J2000 = (ms) => ms / 864e5 - 0.5 + 2440588 - 2451545;
   const obl = rad * 23.4397;
   const raOf = (l, b) => Math.atan2(Math.sin(l) * Math.cos(obl) - Math.tan(b) * Math.sin(obl), Math.cos(l));

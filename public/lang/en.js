@@ -168,6 +168,8 @@ WX_LANG("en", {
   "a_lic_contact": "For commercial use, contact {mail}.",
   "a_contact": "Contact: {mail}.",
   "a_om": "The forecast and sky condition come from {link} (CC BY 4.0).",
+  "a_credits": "Credits",
+  "a_credits_text": "Font: {font} ({ofl}). Sun and moon positions: {noaa} equations and {suncalc} ({bsd}).",
   "dl_title": "Download data",
   "dl_text": "Daily figures for the whole record, hourly for any period, or every minute for up to 31 days.",
   "dl_res": "Resolution",

@@ -15,6 +15,11 @@
     out += `<h2>${esc(t('a_licence'))}</h2><p>${html(S.licence.nonCommercial ? 'a_lic_text_nc' : 'a_lic_text', { licence: lic, credit: esc(pick(S.credit) || '') })}`
       + (hasMail ? ' ' + html(S.licence.nonCommercial ? 'a_lic_contact' : 'a_contact', { mail }) : '') + '</p>';
   } else if (hasMail) out += `<p>${html('a_contact', { mail })}</p>`;
+  out += `<h2>${esc(t('a_credits'))}</h2><p>${html('a_credits_text', {
+    font: '<a href="https://github.com/mozilla/Fira">Fira Sans</a>', ofl: '<a href="/fonts/OFL.txt">SIL Open Font License</a>',
+    noaa: '<a href="https://gml.noaa.gov/grad/solcalc/">NOAA</a>', suncalc: '<a href="https://github.com/mourner/suncalc">SunCalc</a>',
+    bsd: '<a href="https://github.com/mourner/suncalc/blob/master/LICENSE">BSD</a>',
+  })}</p>`;
   $('#about').innerHTML = out;
   if (hasMail) document.querySelectorAll('a.mail').forEach((a) => { a.textContent = S.email.user + '@' + S.email.host; a.href = 'mai' + 'lto:' + a.textContent; });
 
