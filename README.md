@@ -124,6 +124,8 @@ Save it as `public/scenes/<name>.js`, set `scene: "<name>"` in `station.config.j
 
 If you cloned this repository and want to pull updates later, keep your real Cloudflare settings in a copy of `wrangler.toml` named `wrangler.local.toml`. Git ignores that file. Deploy with `npm run deploy:local`, and add `-c wrangler.local.toml` to other Wrangler commands, for example `npx wrangler secret put INGEST_TOKEN -c wrangler.local.toml`. Updating is then `git pull` followed by `npm run deploy:local`.
 
+The same works for more stations: Git also ignores any file ending in `.local.toml`, such as `wrangler.friend.local.toml`, and any scene named `public/scenes/local-*.js`. That way a scene that would reveal where someone lives never reaches GitHub, while it is still deployed from your computer.
+
 ## Everyday use
 
 - After changing anything: `npm run deploy`.

@@ -3,5 +3,7 @@ node_modules
 .dev.vars
 *.sql.bak
 backup*.sql
-# your own Cloudflare settings (real database id, domain); deploy with: npm run deploy:local
-wrangler.local.toml
+# your own Cloudflare settings (real database id, domain), e.g. wrangler.local.toml; deploy with: npm run deploy:local
+*.local.toml
+# private scenes, e.g. a view that would show where a station is
+public/scenes/local-*.js
